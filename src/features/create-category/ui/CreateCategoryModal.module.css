@@ -1,0 +1,30 @@
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.iconGrid .iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 52px;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+
+  background: #fce7f3;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.iconGrid .iconButton:hover {
+  background: #fbcfe8;
+}
+
+.iconGrid .iconButton.selectedIcon {
+  border-color: #db2777;
+  background: #f9a8d4;
+}

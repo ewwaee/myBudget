@@ -1,0 +1,220 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background: rgba(49, 28, 40, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  animation: overlayAppear 0.2s ease-out;
+}
+
+.modal {
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border: 1px solid #f0dfe7;
+  border-radius: 24px;
+
+  box-shadow:
+    0 24px 70px rgba(70, 30, 51, 0.16),
+    0 4px 16px rgba(70, 30, 51, 0.06);
+
+  animation: modalAppear 0.25s ease-out;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  padding: 24px 28px;
+  background: #fdf6f9;
+  border-bottom: 1px solid #f2e5eb;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #35232d;
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: #f3e5ec;
+  color: #92647a;
+
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.closeButton:hover {
+  background: #ebd1dd;
+  transform: rotate(90deg);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid #b7668b;
+  outline-offset: 3px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+}
+
+/* Поля внутри всех модалок */
+.content input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: 13px 15px;
+  border: 1px solid #e9d5df;
+  border-radius: 12px;
+
+  background: #fffbfd;
+  color: #35232d;
+
+  font: inherit;
+  font-size: 15px;
+
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.content input:focus {
+  border-color: #bc7899;
+  box-shadow: 0 0 0 4px rgba(188, 120, 153, 0.12);
+}
+
+.content input::placeholder {
+  color: #b8a3ae;
+}
+
+.content label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #705866;
+}
+
+/* Кнопки в содержимом модалки */
+.content button {
+  min-height: 44px;
+  padding: 11px 18px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  background: #f5edf1;
+  color: #735367;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.content button:hover {
+  background: #eadde4;
+}
+
+.content button:active {
+  transform: scale(0.98);
+}
+
+.content button:focus-visible {
+  outline: 2px solid #b7668b;
+  outline-offset: 3px;
+}
+
+@keyframes overlayAppear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: 12px;
+  }
+
+  .modal {
+    max-height: calc(100dvh - 24px);
+    border-radius: 18px;
+  }
+
+  .header {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 19px;
+  }
+
+  .content {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .modal {
+    animation: none;
+  }
+
+  .closeButton,
+  .content button {
+    transition: none;
+  }
+}

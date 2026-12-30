@@ -1,0 +1,98 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  margin: 8px 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #35232d;
+}
+
+.categoryItem {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #eadce3;
+  border-radius: 18px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.categoryItem:hover {
+  border-color: #d9b8c8;
+  box-shadow: 0 4px 16px rgba(74, 30, 45, 0.05);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  padding: 12px 18px 16px;
+  border-top: 1px solid #f4edf0;
+}
+
+.addButton,
+.editButton {
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.addButton {
+  border: 1px solid #4a1e2d;
+  background: #4a1e2d;
+  color: #ffffff;
+}
+
+.addButton:hover {
+  background: #673047;
+}
+
+.editButton {
+  border: 1px solid #e4d7dd;
+  background: #ffffff;
+  color: #70465a;
+}
+
+.editButton:hover {
+  background: #faf3f6;
+}
+
+.addButton:active,
+.editButton:active {
+  transform: scale(0.98);
+}
+
+.addButton:focus-visible,
+.editButton:focus-visible {
+  outline: 2px solid #b7668b;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 22px;
+  }
+
+  .actions {
+    padding: 12px;
+  }
+
+  .addButton,
+  .editButton {
+    flex: 1;
+    padding: 9px 10px;
+  }
+}

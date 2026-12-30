@@ -1,0 +1,58 @@
+.card {
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #eee5e9;
+  border-radius: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.amount {
+  font-size: 14px;
+  color: #595057;
+}
+
+.progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 20px;
+  background: #f0e8ec;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #74465a;
+  border-radius: inherit;
+}
+
+.progressOver {
+  background: #e0525b;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #81777d;
+  font-size: 12px;
+}
+
+.overBudget {
+  color: #d9414b;
+}
